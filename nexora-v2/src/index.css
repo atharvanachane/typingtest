@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #030303;
+  --panel: rgba(10, 10, 10, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  
+  /* Cyber-Chroma Palette */
+  --chroma-1: #00f2ff; /* Electric Cyan */
+  --chroma-2: #ff00ea; /* Radiant Pink */
+  --chroma-3: #7000ff; /* Deep Purple */
+  --chroma-4: #ffea00; /* Neon Gold (Accents) */
+  
+  --text-dim: #94a3b8;
+  --text-bright: #f8fafc;
+  
+  --font-tech: 'Orbitron', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --glow-1: 0 0 20px rgba(0, 242, 255, 0.4);
+  --glow-2: 0 0 30px rgba(255, 0, 234, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-bright);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  cursor: crosshair;
+}
+
+/* --- Animated Mesh Gradient --- */
+.mesh-bg {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 75% 15%, var(--chroma-3) 0%, transparent 40%),
+    radial-gradient(circle at 25% 85%, var(--chroma-2) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, #0a0a2e 0%, transparent 60%);
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: mesh-rotate 25s infinite linear;
+}
+
+@keyframes mesh-rotate {
+  from { transform: rotate(0deg) scale(1.1); }
+  to { transform: rotate(360deg) scale(1.1); }
+}
+
+/* --- Cyber Glass Panels --- */
+.glass-panel {
+  background: var(--panel);
+  backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Moving Gradient Border */
+.glass-panel::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--chroma-1), var(--chroma-2), var(--chroma-3));
+  z-index: -1;
+  border-radius: 21px;
+  opacity: 0.15;
+  animation: border-flow 6s infinite linear;
+}
+
+@keyframes border-flow {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* --- Typography --- */
+.text-gradient {
+  background: linear-gradient(to right, var(--chroma-1), var(--chroma-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.logo-v2 {
+  font-family: var(--font-tech);
+  font-size: 3.5rem;
+  text-transform: uppercase;
+}
+
+/* --- Speedometer/Gauges --- */
+.gauge-container {
+  width: 150px;
+  height: 150px;
+  position: relative;
+}
+
+.gauge-svg {
+  transform: rotate(-90deg);
+}
+
+.gauge-circle-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 8;
+}
+
+.gauge-circle-progress {
+  fill: none;
+  stroke: url(#gauge-gradient);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.1, 0.7, 1.0, 0.1);
+  filter: drop-shadow(0 0 5px var(--chroma-1));
+}
+
+/* --- Letter Styling --- */
+.letter {
+  position: relative;
+  transition: all 0.15s ease;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.letter.correct {
+  color: var(--text-bright);
+  text-shadow: 0 0 10px var(--chroma-1), 0 0 20px var(--chroma-1);
+}
+
+.letter.incorrect {
+  color: var(--chroma-2);
+  text-shadow: 0 0 10px var(--chroma-2);
+  background: rgba(255, 0, 234, 0.2);
+  border-radius: 4px;
+}
+
+.letter.active {
+  border-bottom: 3px solid var(--chroma-4);
+  animation: letter-pulse 1s infinite;
+}
+
+@keyframes letter-pulse {
+  50% { opacity: 0.5; transform: translateY(-2px); }
+}
+
+/* Stats Hover Hook */
+.stat-card {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stat-card:hover {
+  transform: scale(1.05) translateY(-5px);
+  border-color: var(--chroma-1);
+}
+
+/* Background Vignette */
+.vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.8) 150%);
+  z-index: 100;
+}
